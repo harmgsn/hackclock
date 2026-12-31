@@ -76,14 +76,17 @@ def display_date_time():
         font_temp_hum = ImageFont.truetype(FONT_PATH, TEMP_HUM_FONT_SIZE)
 
         # Calculate text positions for centering
-        date_width, date_height = draw.textsize(date_string, font=font_date)
+        date_bbox = draw.textbbox((0, 0), date_string, font=font_date)
+        date_width = date_bbox[2] - date_bbox[0]
         date_position = ((options.cols - date_width) // 2, 1)
 
-        time_width, time_height = draw.textsize(time_string, font=font_time)
+        time_bbox = draw.textbbox((0, 0), time_string, font=font_time)
+        time_width = time_bbox[2] - time_bbox[0]
         time_position = ((options.cols - time_width) // 2, 5)
 
         temp_hum_text = f"{temperature}F    {humidity}%"
-        temp_hum_width, temp_hum_height = draw.textsize(temp_hum_text, font=font_temp_hum)
+        temp_hum_bbox = draw.textbbox((0, 0), temp_hum_text, font=font_temp_hum)
+        temp_hum_width = temp_hum_bbox[2] - temp_hum_bbox[0]
         temp_hum_position = ((options.cols - temp_hum_width) // 2, 24)
 
         # Display date in white
